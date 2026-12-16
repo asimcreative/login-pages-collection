@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## 1.0.1 - 2026-12-16
+
+### Security
+
+- Realistic sign-in pages on a shared `github.io` host can be mistaken for phishing (a browser safety filter flagged the host). Every demo page with a password field (8 designs) now starts with a visible "Demo page. This form does not send any data." banner (`.ak-demo-banner` in `auth-kit.css`, with an Urdu line on the bilingual design) and has `<meta name="robots" content="noindex">`. The gallery and the pages without a password field stay indexable.
+
+### Changed
+
+- New tests check the banner, the `noindex` tag, and that every demo form keeps `action="#"` and is handled by `AuthKit`, which cancels the submit. The README explains how to remove the demo-only parts when you use a design.
+
 ## 1.0.0 - 2026-12-16
 
 ### Added

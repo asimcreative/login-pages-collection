@@ -41,6 +41,23 @@
   box-sizing: border-box;
 }
 
+/* Demo notice shown on every page with a password field: these are design
+   demos and the forms never send data anywhere. Amber in both themes. */
+.ak-demo-banner {
+  position: relative;
+  z-index: 10;
+  flex: none;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #422006;
+  background: #fde68a;
+  border-bottom: 1px solid #d97706;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
