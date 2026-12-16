@@ -1,0 +1,238 @@
+/* Dark neon: dark-only by design (no light theme, no toggle).
+   Glow comes from layered box-shadow and text-shadow; the grid floor and
+   title flicker stop when the visitor prefers reduced motion. */
+
+:root {
+  color-scheme: dark;
+  --ak-font: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --ak-bg: #07010f;
+  --ak-surface: #110622;
+  --ak-text: #f5f0ff;
+  --ak-muted: #bcaee0;
+  --ak-border: #4b2c7a;
+  --ak-field-bg: rgb(10 3 24 / 0.85);
+  --ak-accent: #22e6f5;
+  --ak-accent-hover: #7cf4fb;
+  --ak-on-accent: #04141a;
+  --ak-focus: #22e6f5;
+  --ak-danger: #ff6fa3;
+  --ak-success: #5cf5a8;
+  --ak-radius: 18px;
+  --ak-field-radius: 10px;
+  --pink: #ff2fb4;
+  --cyan: #22e6f5;
+  --violet: #8b5cf6;
+}
+
+body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  background: radial-gradient(70rem 40rem at 50% 110%, rgb(255 47 180 / 0.22), transparent 60%), var(--ak-bg);
+}
+
+/* Scene: striped sun and a perspective grid -------------------------------- */
+
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sun {
+  position: absolute;
+  bottom: 38%;
+  left: 50%;
+  width: min(70vmin, 34rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, 50%);
+  background: linear-gradient(#ffd23f, #ff2fb4 60%, #8b5cf6);
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% 52% no-repeat,
+    repeating-linear-gradient(#000 0 10px, transparent 10px 16px) bottom / 100% 48% no-repeat;
+  mask:
+    linear-gradient(#000 0 0) top / 100% 52% no-repeat,
+    repeating-linear-gradient(#000 0 10px, transparent 10px 16px) bottom / 100% 48% no-repeat;
+  filter: drop-shadow(0 0 40px rgb(255 47 180 / 0.6));
+  opacity: 0.55;
+}
+
+.grid {
+  position: absolute;
+  inset: auto -50% -10% -50%;
+  height: 48%;
+  background:
+    linear-gradient(transparent 0 calc(100% - 2px), rgb(34 230 245 / 0.55) calc(100% - 2px)) 0 0 / 100% 48px,
+    linear-gradient(90deg, transparent 0 calc(100% - 2px), rgb(255 47 180 / 0.45) calc(100% - 2px)) 0 0 / 64px 100%;
+  transform: perspective(320px) rotateX(62deg);
+  transform-origin: 50% 0;
+  -webkit-mask: linear-gradient(transparent, #000 35%);
+  mask: linear-gradient(transparent, #000 35%);
+  animation: floor 2.4s linear infinite;
+}
+
+@keyframes floor {
+  to {
+    background-position: 0 48px, 0 0;
+  }
+}
+
+/* Bar ------------------------------------------------------------------- */
+
+.ak-bar,
+.page,
+.ak-credit {
+  position: relative;
+  z-index: 1;
+}
+
+.dark-only {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid rgb(34 230 245 / 0.5);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--cyan);
+  text-transform: uppercase;
+}
+
+/* Card ------------------------------------------------------------------ */
+
+.page {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 0.5rem clamp(1rem, 4vw, 2rem) 1.5rem;
+}
+
+.card {
+  width: min(100%, 25.5rem);
+  padding: clamp(1.5rem, 6vw, 2.5rem);
+  border: 1px solid rgb(255 47 180 / 0.65);
+  border-radius: var(--ak-radius);
+  background: linear-gradient(180deg, rgb(25 9 48 / 0.92), rgb(12 4 26 / 0.94));
+  box-shadow:
+    0 0 0 1px rgb(34 230 245 / 0.15) inset,
+    0 0 18px rgb(255 47 180 / 0.45),
+    0 0 60px rgb(139 92 246 / 0.35);
+  backdrop-filter: blur(6px);
+}
+
+h1 {
+  display: grid;
+  margin-bottom: 0.25rem;
+  text-align: center;
+  line-height: 1;
+}
+
+.neon {
+  font-size: clamp(2.6rem, 12vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffe9f8;
+  text-shadow:
+    0 0 4px #fff,
+    0 0 12px var(--pink),
+    0 0 28px var(--pink),
+    0 0 52px var(--pink);
+  animation: flicker 6s infinite;
+}
+
+.sub {
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.6em;
+  text-indent: 0.6em;
+  text-transform: uppercase;
+  color: #e6fdff;
+  text-shadow: 0 0 6px var(--cyan), 0 0 18px var(--cyan);
+}
+
+@keyframes flicker {
+  0%,
+  18%,
+  22%,
+  25%,
+  53%,
+  57%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  24%,
+  55% {
+    opacity: 0.45;
+  }
+}
+
+.lead {
+  margin: 0.9rem 0 1.75rem;
+  text-align: center;
+  color: var(--ak-muted);
+}
+
+.ak-field > label {
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e6fdff;
+}
+
+.ak-input {
+  border-color: var(--ak-border);
+}
+
+.ak-input:focus-visible {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 1px var(--cyan), 0 0 18px rgb(34 230 245 / 0.55);
+}
+
+.ak-input[aria-invalid="true"]:focus-visible {
+  box-shadow: 0 0 0 1px var(--ak-danger), 0 0 18px rgb(255 111 163 / 0.55);
+}
+
+.ak-btn {
+  border: 1px solid var(--cyan);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  box-shadow: 0 0 16px rgb(34 230 245 / 0.6), 0 0 40px rgb(34 230 245 / 0.25);
+}
+
+.ak-btn:hover {
+  box-shadow: 0 0 22px rgb(34 230 245 / 0.85), 0 0 60px rgb(34 230 245 / 0.35);
+}
+
+.small-link,
+.switch a {
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+.small-link {
+  font-size: 0.9rem;
+}
+
+.switch {
+  margin-top: 1.5rem;
+  text-align: center;
+  color: var(--ak-muted);
+}
+
+.ak-credit a {
+  color: #e6fdff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid,
+  .neon {
+    animation: none;
+  }
+}
