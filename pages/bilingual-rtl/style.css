@@ -1,0 +1,200 @@
+/* Bilingual Urdu / English. Layout uses logical properties (inline-start,
+   inline-end) so the same CSS works for dir="rtl" and dir="ltr".
+   Urdu text uses Nastaliq fonts already installed on the device; nothing
+   is downloaded. */
+
+:root {
+  --urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+  --ak-bg: #eef5f0;
+  --ak-text: #0f1f16;
+  --ak-muted: #48604f;
+  --ak-border: #c2d4c7;
+  --ak-accent: #0b6b3a;
+  --ak-accent-hover: #075330;
+  --ak-focus: #0b6b3a;
+  --ak-radius: 22px;
+  --band-a: #01411c;
+  --band-b: #0b6b3a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ak-bg: #06110b;
+    --ak-surface: #0d1c14;
+    --ak-text: #e3f1e8;
+    --ak-muted: #a2bcab;
+    --ak-border: #2a4334;
+    --ak-field-bg: #09160f;
+    --ak-accent: #4ade80;
+    --ak-accent-hover: #86efac;
+    --ak-on-accent: #04200f;
+    --ak-focus: #86efac;
+    --ak-danger: #ff8f85;
+    --ak-success: #6ee7a0;
+    --ak-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+    --band-a: #012a12;
+    --band-b: #064d29;
+  }
+}
+
+:root[data-theme="dark"] {
+  --ak-bg: #06110b;
+  --ak-surface: #0d1c14;
+  --ak-text: #e3f1e8;
+  --ak-muted: #a2bcab;
+  --ak-border: #2a4334;
+  --ak-field-bg: #09160f;
+  --ak-accent: #4ade80;
+  --ak-accent-hover: #86efac;
+  --ak-on-accent: #04200f;
+  --ak-focus: #86efac;
+  --ak-danger: #ff8f85;
+  --ak-success: #6ee7a0;
+  --ak-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+  --band-a: #012a12;
+  --band-b: #064d29;
+}
+
+:root[lang="ur"] {
+  --ak-font: var(--urdu);
+}
+
+:root[lang="ur"] body {
+  line-height: 2;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(50rem 30rem at 100% 0%, color-mix(in srgb, var(--ak-accent) 14%, transparent), transparent 70%),
+    var(--ak-bg);
+}
+
+.bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.lang-toggle {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--ak-border);
+  border-radius: 999px;
+  background: var(--ak-surface);
+  color: var(--ak-text);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.lang-toggle:lang(ur) {
+  font-family: var(--urdu);
+  font-size: 1.05rem;
+}
+
+.lang-toggle:lang(en) {
+  font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.lang-toggle:hover {
+  border-color: var(--ak-accent);
+}
+
+.page {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 0.5rem clamp(1rem, 4vw, 2rem) 1.5rem;
+}
+
+.card {
+  width: min(100%, 27rem);
+  overflow: hidden;
+  border-radius: var(--ak-radius);
+  background: var(--ak-surface);
+  box-shadow: var(--ak-shadow);
+}
+
+.band {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 7rem;
+  padding: 1.25rem clamp(1.25rem, 5vw, 2.25rem);
+  background: linear-gradient(135deg, var(--band-a), var(--band-b));
+  color: #fff;
+}
+
+.pattern {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid rgb(255 255 255 / 0.6);
+  border-radius: 50%;
+  font-family: var(--urdu);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.body {
+  padding: clamp(1.25rem, 5vw, 2.25rem);
+}
+
+h1 {
+  font-size: clamp(1.55rem, 5vw, 1.9rem);
+  line-height: 1.5;
+}
+
+:root[lang="en"] h1 {
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin: 0.35rem 0 1.6rem;
+  color: var(--ak-muted);
+}
+
+/* Email addresses stay left-to-right, aligned with the rest of the form. */
+[dir="rtl"] .ak-input[dir="ltr"] {
+  text-align: right;
+}
+
+:root[lang="ur"] .ak-error,
+:root[lang="ur"] .ak-status {
+  line-height: 1.9;
+}
+
+.switch {
+  margin-top: 1.5rem;
+  text-align: center;
+  color: var(--ak-muted);
+}
+
+.switch a {
+  font-weight: 650;
+}
+
+.ak-credit {
+  font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.5;
+}

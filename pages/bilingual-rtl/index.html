@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سائن ان | Urdu and English RTL login</title>
+  <meta name="description" content="A bilingual Urdu and English sign-in page with a right-to-left layout, translated validation messages and a one-click language switch.">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var t=localStorage.getItem("lpc-theme");if(t)document.documentElement.setAttribute("data-theme",t);var l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lpc-lang");if(l==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}}catch(e){}</script>
+  <link rel="stylesheet" href="auth-kit.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="ak-skip" href="#main" data-i18n="skip">فارم پر جائیں</a>
+
+  <header class="ak-bar">
+    <a class="ak-back" href="../../index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      <span data-i18n="back">تمام ڈیزائن</span>
+    </a>
+    <div class="bar-actions">
+      <button class="lang-toggle" id="lang-toggle" type="button" lang="en">English</button>
+      <button class="ak-theme" type="button" data-theme-toggle aria-label="گہرا تھیم" data-i18n-aria-label="dark">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <section class="card" aria-labelledby="title">
+      <div class="band">
+        <svg class="pattern" aria-hidden="true">
+          <defs>
+            <pattern id="stars" width="56" height="56" patternUnits="userSpaceOnUse">
+              <path d="M28 6l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="none" stroke="rgb(255 255 255 / 0.22)" stroke-width="1.5"/>
+              <rect x="18" y="18" width="20" height="20" transform="rotate(45 28 28)" fill="none" stroke="rgb(255 255 255 / 0.16)" stroke-width="1.5"/>
+              <circle cx="0" cy="0" r="3" fill="rgb(255 255 255 / 0.18)"/>
+              <circle cx="56" cy="56" r="3" fill="rgb(255 255 255 / 0.18)"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#stars)"/>
+        </svg>
+        <p class="brand"><span class="brand-mark" aria-hidden="true">ق</span><span data-i18n="brand">قلم</span></p>
+      </div>
+
+      <div class="body">
+        <h1 id="title" data-i18n="title">خوش آمدید</h1>
+        <p class="lead" data-i18n="lead">اپنے اکاؤنٹ میں سائن ان کریں۔</p>
+
+        <form class="ak-form" action="#" method="post" novalidate data-auth-form>
+          <div class="ak-field">
+            <label for="email" data-i18n="email">ای میل</label>
+            <input class="ak-input" id="email" name="email" type="email" dir="ltr" autocomplete="email" inputmode="email" placeholder="name@example.com" required data-label="ای میل" aria-describedby="email-error">
+            <p class="ak-error" id="email-error"></p>
+          </div>
+
+          <div class="ak-field">
+            <div class="ak-label-row">
+              <label for="password" data-i18n="password">پاس ورڈ</label>
+              <a href="../forgot-password/index.html" data-i18n="forgot">پاس ورڈ بھول گئے؟</a>
+            </div>
+            <div class="ak-password">
+              <input class="ak-input" id="password" name="password" type="password" autocomplete="current-password" required minlength="8" data-label="پاس ورڈ" aria-describedby="password-error">
+              <button class="ak-reveal" type="button" data-password-toggle aria-controls="password" aria-label="پاس ورڈ دکھائیں" data-i18n-aria-label="show">
+                <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.8 9.8 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+              </button>
+            </div>
+            <p class="ak-error" id="password-error"></p>
+          </div>
+
+          <label class="ak-check">
+            <input id="remember" name="remember" type="checkbox">
+            <span data-i18n="remember">مجھے یاد رکھیں</span>
+          </label>
+
+          <button class="ak-btn ak-btn-block" type="submit" data-i18n="submit">سائن ان کریں</button>
+
+          <p class="ak-status" role="status" aria-live="polite" data-status></p>
+        </form>
+
+        <p class="switch"><span data-i18n="new">نئے ہیں؟</span> <a href="../register/index.html" data-i18n="create">اکاؤنٹ بنائیں</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ak-credit">
+    <p lang="en" dir="ltr">Built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a></p>
+  </footer>
+
+  <script src="auth-kit.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
