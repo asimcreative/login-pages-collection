@@ -1,0 +1,40 @@
+{
+  "name": "login-pages-collection",
+  "version": "1.0.0",
+  "description": "Twelve accessible login, sign-up, password reset, OTP and 2FA page designs in plain HTML, modern CSS and vanilla JS. Each one is a self-contained folder with client-side validation. No frameworks, no CDN, no backend.",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "sync": "node scripts/sync.mjs",
+    "validate": "html-validate \"index.html\" \"pages/*/index.html\"",
+    "test": "npm run validate && node --test \"test/*.test.mjs\""
+  },
+  "keywords": [
+    "login-page",
+    "signup-form",
+    "auth-ui",
+    "otp-input",
+    "two-factor-authentication",
+    "form-validation",
+    "accessible",
+    "rtl",
+    "html-css-templates",
+    "github-pages"
+  ],
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "MIT",
+  "homepage": "https://asimcreative.github.io/login-pages-collection/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimcreative/login-pages-collection.git"
+  },
+  "bugs": {
+    "url": "https://github.com/asimcreative/login-pages-collection/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "html-validate": "^11.29.0"
+  }
+}
