@@ -1,0 +1,206 @@
+/* Two-step verification: calm "security" look with radar rings and a
+   shield whose ring shows the 30 second code window. */
+
+:root {
+  --ak-bg: #edf5fb;
+  --ak-text: #0c1a2a;
+  --ak-muted: #4b5d72;
+  --ak-border: #c3d3e2;
+  --ak-accent: #0369a1;
+  --ak-accent-hover: #075985;
+  --ak-focus: #0369a1;
+  --ak-radius: 20px;
+  --ring-line: rgb(3 105 161 / 0.09);
+  --shield-bg: #e0f2fe;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ak-bg: #06101b;
+    --ak-surface: #0c1a29;
+    --ak-text: #e2edf7;
+    --ak-muted: #9db1c6;
+    --ak-border: #26405a;
+    --ak-field-bg: #08131f;
+    --ak-accent: #38bdf8;
+    --ak-accent-hover: #7dd3fc;
+    --ak-on-accent: #031522;
+    --ak-focus: #7dd3fc;
+    --ak-danger: #ff8f85;
+    --ak-success: #5ee39a;
+    --ak-shadow: 0 0 0 1px rgb(56 189 248 / 0.12), 0 30px 70px rgb(0 0 0 / 0.55);
+    --ring-line: rgb(56 189 248 / 0.08);
+    --shield-bg: #0b2a40;
+  }
+}
+
+:root[data-theme="dark"] {
+  --ak-bg: #06101b;
+  --ak-surface: #0c1a29;
+  --ak-text: #e2edf7;
+  --ak-muted: #9db1c6;
+  --ak-border: #26405a;
+  --ak-field-bg: #08131f;
+  --ak-accent: #38bdf8;
+  --ak-accent-hover: #7dd3fc;
+  --ak-on-accent: #031522;
+  --ak-focus: #7dd3fc;
+  --ak-danger: #ff8f85;
+  --ak-success: #5ee39a;
+  --ak-shadow: 0 0 0 1px rgb(56 189 248 / 0.12), 0 30px 70px rgb(0 0 0 / 0.55);
+  --ring-line: rgb(56 189 248 / 0.08);
+  --shield-bg: #0b2a40;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background:
+    repeating-radial-gradient(circle at 50% 38%, transparent 0 46px, var(--ring-line) 46px 48px),
+    var(--ak-bg);
+}
+
+.page {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 0.5rem clamp(1rem, 4vw, 2rem) 1.5rem;
+}
+
+.card {
+  width: min(100%, 27rem);
+  padding: clamp(1.5rem, 6vw, 2.5rem) clamp(1.1rem, 5vw, 2.5rem);
+  border-radius: var(--ak-radius);
+  background: var(--ak-surface);
+  box-shadow: var(--ak-shadow);
+  text-align: center;
+}
+
+.shield {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  margin: 0 auto 1.25rem;
+  border-radius: 50%;
+  background: var(--shield-bg);
+  color: var(--ak-accent);
+}
+
+.shield-icon {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+.ring {
+  position: absolute;
+  inset: -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
+  transform: rotate(-90deg);
+}
+
+.ring circle {
+  fill: none;
+  stroke-width: 4;
+}
+
+.ring-track {
+  stroke: color-mix(in srgb, var(--ak-accent) 15%, transparent);
+}
+
+.ring-time {
+  stroke: var(--ak-accent);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  animation: window 30s linear infinite;
+}
+
+@keyframes window {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 100;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-time {
+    animation: none;
+  }
+}
+
+h1 {
+  font-size: clamp(1.45rem, 5vw, 1.8rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin: 0.5rem 0 1.6rem;
+  color: var(--ak-muted);
+}
+
+.lead strong {
+  color: var(--ak-text);
+}
+
+.ak-form {
+  text-align: start;
+}
+
+.code-group {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.code-group legend {
+  margin-bottom: 0.6rem;
+  padding: 0;
+  text-align: center;
+  width: 100%;
+}
+
+.code-group .ak-hint,
+.code-group .ak-error {
+  justify-content: center;
+  text-align: center;
+}
+
+.ak-otp input {
+  border-width: 1.5px;
+  font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
+}
+
+.ak-otp input.is-filled {
+  background: color-mix(in srgb, var(--ak-accent) 8%, var(--ak-field-bg));
+}
+
+.recovery {
+  font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
+  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.recovery::placeholder {
+  letter-spacing: 0.12em;
+}
+
+.switch {
+  margin-top: 1.4rem;
+  font-size: 0.95rem;
+}
+
+.ak-error {
+  width: fit-content;
+  margin-inline: auto;
+  text-align: start;
+}

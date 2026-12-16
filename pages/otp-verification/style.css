@@ -219,3 +219,9 @@ h1 {
     outline: 3px solid Highlight;
   }
 }
+
+.ak-error {
+  width: fit-content;
+  margin-inline: auto;
+  text-align: start;
+}

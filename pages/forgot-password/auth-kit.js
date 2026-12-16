@@ -322,6 +322,8 @@
    * summary is written to the form's [data-status] live region.
    *
    * options: messages, status, delay, validate(field) -> message|'',
+   *          validateForm(form) -> [invalid elements] (for grouped inputs
+   *          such as code boxes marked data-skip-validation),
    *          onSuccess(data, form) -> string | false
    */
   function attachValidation(form, options) {
@@ -382,6 +384,12 @@
       attempted = true;
 
       var invalid = fields().filter(function (field) { return !check(field); });
+      if (opts.validateForm) {
+        invalid = invalid.concat(opts.validateForm(form) || []);
+        invalid.sort(function (a, b) {
+          return a.compareDocumentPosition(b) & 4 ? -1 : 1; // DOCUMENT_POSITION_FOLLOWING
+        });
+      }
       if (invalid.length) {
         invalid[0].focus();
         announce(status, invalid.length === 1

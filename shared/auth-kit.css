@@ -57,6 +57,10 @@ body {
   background: var(--ak-bg);
 }
 
+[hidden] {
+  display: none !important;
+}
+
 img,
 svg {
   display: block;
@@ -582,6 +586,8 @@ a:hover {
 
 .ak-otp {
   display: flex;
+  min-width: 0;
+  width: 100%;
   justify-content: center;
   gap: clamp(0.3rem, 1.6vw, 0.6rem);
   direction: ltr;
