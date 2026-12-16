@@ -1,0 +1,116 @@
+/* Classic login: a centered card on a soft gradient with a dot grid. */
+
+:root {
+  --ak-bg: #eef1f8;
+  --ak-accent: #4338ca;
+  --ak-accent-hover: #3730a3;
+  --ak-focus: #4338ca;
+  --glow-a: rgb(99 102 241 / 0.22);
+  --glow-b: rgb(6 182 212 / 0.16);
+  --dots: rgb(23 27 38 / 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ak-bg: #0d1120;
+    --ak-surface: #151a2d;
+    --ak-text: #e8ebf5;
+    --ak-muted: #a5adc4;
+    --ak-border: #343e5e;
+    --ak-field-bg: #0f1427;
+    --ak-accent: #8f90fa;
+    --ak-accent-hover: #a9aafc;
+    --ak-on-accent: #0b0d1a;
+    --ak-focus: #a9aafc;
+    --ak-danger: #ff8f85;
+    --ak-success: #5ad48d;
+    --ak-shadow: 0 20px 50px rgb(0 0 0 / 0.45);
+    --glow-a: rgb(99 102 241 / 0.25);
+    --glow-b: rgb(6 182 212 / 0.12);
+    --dots: rgb(232 235 245 / 0.07);
+  }
+}
+
+:root[data-theme="dark"] {
+  --ak-bg: #0d1120;
+  --ak-surface: #151a2d;
+  --ak-text: #e8ebf5;
+  --ak-muted: #a5adc4;
+  --ak-border: #343e5e;
+  --ak-field-bg: #0f1427;
+  --ak-accent: #8f90fa;
+  --ak-accent-hover: #a9aafc;
+  --ak-on-accent: #0b0d1a;
+  --ak-focus: #a9aafc;
+  --ak-danger: #ff8f85;
+  --ak-success: #5ad48d;
+  --ak-shadow: 0 20px 50px rgb(0 0 0 / 0.45);
+  --glow-a: rgb(99 102 241 / 0.25);
+  --glow-b: rgb(6 182 212 / 0.12);
+  --dots: rgb(232 235 245 / 0.07);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(60rem 30rem at 0% -10%, var(--glow-a), transparent 60%),
+    radial-gradient(50rem 28rem at 100% 110%, var(--glow-b), transparent 60%),
+    radial-gradient(var(--dots) 1px, transparent 1.5px) 0 0 / 22px 22px,
+    var(--ak-bg);
+}
+
+.page {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 0.5rem clamp(1rem, 4vw, 2rem) 1.5rem;
+}
+
+.card {
+  width: min(100%, 26.5rem);
+  padding: clamp(1.5rem, 6vw, 2.5rem);
+  border: 1px solid color-mix(in srgb, var(--ak-border) 55%, transparent);
+  border-radius: var(--ak-radius);
+  background: var(--ak-surface);
+  box-shadow: var(--ak-shadow);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.75rem;
+  font-size: 1.1rem;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+
+.brand svg {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+h1 {
+  font-size: clamp(1.5rem, 5vw, 1.9rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin: 0.4rem 0 1.75rem;
+  color: var(--ak-muted);
+}
+
+.switch {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid color-mix(in srgb, var(--ak-border) 60%, transparent);
+  font-size: 0.95rem;
+  text-align: center;
+  color: var(--ak-muted);
+}
+
+.switch a {
+  font-weight: 650;
+}

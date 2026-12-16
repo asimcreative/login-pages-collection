@@ -1,0 +1,652 @@
+/*!
+ * Auth Kit base styles - shared by every page in Login Pages Collection.
+ * MIT License. Copyright (c) 2026 Muhammad Asim Saleem.
+ *
+ * Copied into every pages/<design>/ folder. Edit shared/auth-kit.css, then
+ * run `npm run sync`. Each design restyles it through the variables below
+ * in its own style.css.
+ */
+
+:root {
+  --ak-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ak-bg: #f4f5f9;
+  --ak-surface: #ffffff;
+  --ak-text: #171b26;
+  --ak-muted: #556070;
+  --ak-border: #c9cfda;
+  --ak-field-bg: #ffffff;
+  --ak-accent: #4f46e5;
+  --ak-accent-hover: #4338ca;
+  --ak-on-accent: #ffffff;
+  --ak-focus: #4f46e5;
+  --ak-danger: #b42318;
+  --ak-success: #12733a;
+  --ak-radius: 14px;
+  --ak-field-radius: 10px;
+  --ak-shadow: 0 1px 2px rgb(16 24 40 / 0.06), 0 16px 40px rgb(16 24 40 / 0.1);
+  color-scheme: light dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--ak-font);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ak-text);
+  background: var(--ak-bg);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--ak-accent);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ak-focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link, top bar, back link, theme switch ------------------------- */
+
+.ak-skip {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background: var(--ak-surface);
+  color: var(--ak-text);
+  font-weight: 600;
+  box-shadow: var(--ak-shadow);
+}
+
+.ak-skip:focus {
+  top: 1rem;
+}
+
+.ak-bar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 4vw, 2rem);
+}
+
+.ak-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.1rem;
+  font-size: 0.925rem;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ak-back:hover {
+  text-decoration: underline;
+}
+
+.ak-back svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+[dir="rtl"] .ak-back svg {
+  transform: scaleX(-1);
+}
+
+.ak-theme {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--ak-border);
+  border-radius: 999px;
+  background: var(--ak-surface);
+  color: var(--ak-text);
+  cursor: pointer;
+}
+
+.ak-theme svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.ak-theme .icon-sun,
+.ak-theme[aria-pressed="true"] .icon-moon {
+  display: none;
+}
+
+.ak-theme[aria-pressed="true"] .icon-sun {
+  display: block;
+}
+
+/* Fields --------------------------------------------------------------- */
+
+.ak-form {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.ak-field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.ak-label,
+.ak-field > label,
+.ak-label-row > label {
+  font-size: 0.925rem;
+  font-weight: 600;
+}
+
+.ak-label-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.ak-label-row a {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.ak-input {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-field-radius);
+  background: var(--ak-field-bg);
+  color: var(--ak-text);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ak-input::placeholder {
+  color: var(--ak-muted);
+  opacity: 0.8;
+}
+
+.ak-input:hover {
+  border-color: var(--ak-muted);
+}
+
+.ak-input:focus-visible {
+  outline: none;
+  border-color: var(--ak-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ak-focus) 35%, transparent);
+}
+
+.ak-input[aria-invalid="true"] {
+  border-color: var(--ak-danger);
+}
+
+.ak-input[aria-invalid="true"]:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ak-danger) 30%, transparent);
+}
+
+.ak-hint {
+  font-size: 0.85rem;
+  color: var(--ak-muted);
+}
+
+.ak-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ak-danger);
+}
+
+.ak-error::before {
+  content: "!";
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.12rem;
+  border-radius: 50%;
+  background: var(--ak-danger);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ak-error:empty {
+  display: none;
+}
+
+/* Password field with show/hide button ---------------------------------- */
+
+.ak-password {
+  position: relative;
+}
+
+.ak-password .ak-input {
+  padding-inline-end: 3.25rem;
+}
+
+.ak-reveal {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 0.3rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--ak-field-radius) - 3px);
+  background: transparent;
+  color: var(--ak-muted);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.ak-reveal:hover {
+  color: var(--ak-text);
+}
+
+.ak-reveal svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.ak-reveal .icon-eye-off,
+.ak-reveal[aria-pressed="true"] .icon-eye {
+  display: none;
+}
+
+.ak-reveal[aria-pressed="true"] .icon-eye-off {
+  display: block;
+}
+
+/* Checkbox -------------------------------------------------------------- */
+
+.ak-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.925rem;
+}
+
+.ak-check input {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0.17rem 0 0;
+  accent-color: var(--ak-accent);
+}
+
+.ak-check input[aria-invalid="true"] {
+  outline: 2px solid var(--ak-danger);
+  outline-offset: 2px;
+}
+
+.ak-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+/* Buttons --------------------------------------------------------------- */
+
+.ak-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.9rem;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--ak-field-radius);
+  background: var(--ak-accent);
+  color: var(--ak-on-accent);
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ak-btn:hover {
+  background: var(--ak-accent-hover);
+}
+
+.ak-btn:active {
+  transform: translateY(1px);
+}
+
+.ak-btn-block {
+  width: 100%;
+}
+
+.ak-btn-ghost {
+  border-color: var(--ak-border);
+  background: var(--ak-surface);
+  color: var(--ak-text);
+}
+
+.ak-btn-ghost:hover {
+  background: color-mix(in srgb, var(--ak-text) 6%, var(--ak-surface));
+}
+
+.ak-btn svg {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.ak-btn.is-loading {
+  color: transparent;
+  pointer-events: none;
+}
+
+.ak-btn.is-loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: auto;
+  border: 2px solid var(--ak-on-accent);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ak-spin 0.7s linear infinite;
+}
+
+.ak-btn-ghost.is-loading::after {
+  border-color: var(--ak-text);
+  border-right-color: transparent;
+}
+
+.ak-link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ak-accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.ak-link-btn[aria-disabled="true"] {
+  color: var(--ak-muted);
+  text-decoration: none;
+  cursor: default;
+}
+
+@keyframes ak-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Status message (live region) ------------------------------------------ */
+
+.ak-status {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: var(--ak-field-radius);
+  font-size: 0.925rem;
+  font-weight: 500;
+}
+
+.ak-status:empty {
+  display: none;
+}
+
+.ak-status[data-kind="success"] {
+  border-color: color-mix(in srgb, var(--ak-success) 45%, transparent);
+  background: color-mix(in srgb, var(--ak-success) 12%, var(--ak-surface));
+  color: var(--ak-text);
+}
+
+.ak-status[data-kind="error"] {
+  border-color: color-mix(in srgb, var(--ak-danger) 45%, transparent);
+  background: color-mix(in srgb, var(--ak-danger) 10%, var(--ak-surface));
+  color: var(--ak-text);
+}
+
+.ak-status[data-kind="info"] {
+  border-color: var(--ak-border);
+  background: var(--ak-surface);
+}
+
+/* "or" divider ----------------------------------------------------------- */
+
+.ak-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0.25rem 0;
+  font-size: 0.85rem;
+  color: var(--ak-muted);
+}
+
+.ak-divider::before,
+.ak-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--ak-border);
+}
+
+/* Password strength meter ------------------------------------------------ */
+
+.ak-meter {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.ak-meter-bars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.3rem;
+}
+
+.ak-meter-bars span {
+  height: 0.35rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ak-muted) 25%, transparent);
+  transition: background-color 0.2s ease;
+}
+
+.ak-meter[data-score="0"] .ak-meter-bars span:nth-child(-n + 1),
+.ak-meter[data-score="1"] .ak-meter-bars span:nth-child(-n + 1) {
+  background: var(--ak-danger);
+}
+
+.ak-meter[data-score="2"] .ak-meter-bars span:nth-child(-n + 2) {
+  background: #c27803;
+}
+
+.ak-meter[data-score="3"] .ak-meter-bars span:nth-child(-n + 3) {
+  background: #3f8f2f;
+}
+
+.ak-meter[data-score="4"] .ak-meter-bars span {
+  background: var(--ak-success);
+}
+
+.ak-meter-text {
+  min-height: 1.3em;
+  font-size: 0.85rem;
+  color: var(--ak-muted);
+}
+
+.ak-checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--ak-muted);
+}
+
+.ak-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ak-checklist li::before {
+  content: "";
+  flex: none;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.ak-checklist li.is-met {
+  color: var(--ak-text);
+}
+
+.ak-checklist li.is-met::before {
+  border-color: var(--ak-success);
+  background: var(--ak-success);
+  box-shadow: inset 0 0 0 2px var(--ak-surface);
+}
+
+/* One-digit-per-box code input ------------------------------------------- */
+
+.ak-otp {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.3rem, 1.6vw, 0.6rem);
+  direction: ltr;
+}
+
+.ak-otp input {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 3.4rem;
+  height: 3.6rem;
+  padding: 0;
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-field-radius);
+  background: var(--ak-field-bg);
+  color: var(--ak-text);
+  font: inherit;
+  font-size: 1.6rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  caret-color: var(--ak-accent);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.ak-otp input:focus-visible {
+  outline: none;
+  border-color: var(--ak-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ak-focus) 35%, transparent);
+}
+
+.ak-otp input.is-filled {
+  border-color: var(--ak-accent);
+}
+
+.ak-otp input[aria-invalid="true"] {
+  border-color: var(--ak-danger);
+}
+
+.ak-otp-gap {
+  flex: 0 0 0.4rem;
+}
+
+/* Footer credit ----------------------------------------------------------- */
+
+.ak-credit {
+  padding: 1.25rem 1rem 1.5rem;
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--ak-muted);
+}
+
+.ak-credit a {
+  color: inherit;
+  font-weight: 600;
+}
+
+/* Motion preferences ------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

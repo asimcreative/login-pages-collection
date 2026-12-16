@@ -27,6 +27,14 @@
   color-scheme: light dark;
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
 *,
 *::before,
 *::after {
@@ -181,7 +189,8 @@ a:hover {
 }
 
 .ak-label,
-.ak-field > label {
+.ak-field > label,
+.ak-label-row > label {
   font-size: 0.925rem;
   font-weight: 600;
 }
