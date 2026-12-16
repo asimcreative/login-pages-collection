@@ -1,0 +1,185 @@
+/* Social / SSO buttons: provider tiles with generic icons, email fallback.
+   The icons are deliberately generic. If you add real providers, use their
+   official button assets and follow their brand guidelines. */
+
+:root {
+  --ak-bg: #f3f4f6;
+  --ak-accent: #c2410c;
+  --ak-accent-hover: #9a3412;
+  --ak-focus: #c2410c;
+  --ak-radius: 20px;
+  --tile-sso: #1d4ed8;
+  --tile-passkey: #047857;
+  --tile-phone: #7c3aed;
+  --tile-social: #be123c;
+  --grid-line: rgb(17 24 39 / 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ak-bg: #0d0f14;
+    --ak-surface: #161a22;
+    --ak-text: #eceef3;
+    --ak-muted: #a4abb9;
+    --ak-border: #323947;
+    --ak-field-bg: #10131a;
+    --ak-accent: #fb923c;
+    --ak-accent-hover: #fdba74;
+    --ak-on-accent: #2a1103;
+    --ak-focus: #fdba74;
+    --ak-danger: #ff8f85;
+    --ak-success: #5ee39a;
+    --ak-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+    --tile-sso: #60a5fa;
+    --tile-passkey: #34d399;
+    --tile-phone: #a78bfa;
+    --tile-social: #fb7185;
+    --grid-line: rgb(255 255 255 / 0.04);
+  }
+}
+
+:root[data-theme="dark"] {
+  --ak-bg: #0d0f14;
+  --ak-surface: #161a22;
+  --ak-text: #eceef3;
+  --ak-muted: #a4abb9;
+  --ak-border: #323947;
+  --ak-field-bg: #10131a;
+  --ak-accent: #fb923c;
+  --ak-accent-hover: #fdba74;
+  --ak-on-accent: #2a1103;
+  --ak-focus: #fdba74;
+  --ak-danger: #ff8f85;
+  --ak-success: #5ee39a;
+  --ak-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+  --tile-sso: #60a5fa;
+  --tile-passkey: #34d399;
+  --tile-phone: #a78bfa;
+  --tile-social: #fb7185;
+  --grid-line: rgb(255 255 255 / 0.04);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 32px 32px,
+    var(--ak-bg);
+}
+
+.page {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 0.5rem clamp(1rem, 4vw, 2rem) 1.5rem;
+}
+
+.card {
+  display: grid;
+  gap: 1.1rem;
+  width: min(100%, 28rem);
+  padding: clamp(1.5rem, 6vw, 2.5rem);
+  border-radius: var(--ak-radius);
+  background: var(--ak-surface);
+  box-shadow: var(--ak-shadow);
+}
+
+h1 {
+  font-size: clamp(1.5rem, 5vw, 1.85rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin-top: -0.75rem;
+  color: var(--ak-muted);
+}
+
+.providers {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.provider {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  min-height: 3.6rem;
+  padding: 0.55rem 0.9rem 0.55rem 0.6rem;
+  border: 1px solid var(--ak-border);
+  border-radius: 14px;
+  background: var(--ak-surface);
+  color: var(--ak-text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.provider:hover {
+  border-color: var(--ak-muted);
+  background: color-mix(in srgb, var(--ak-text) 4%, var(--ak-surface));
+}
+
+.provider:active {
+  transform: scale(0.99);
+}
+
+.provider[aria-busy="true"] .icon svg {
+  animation: ak-spin 1s linear infinite;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 10px;
+  color: var(--tile);
+  background: color-mix(in srgb, var(--tile) 14%, transparent);
+}
+
+.icon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.icon-sso {
+  --tile: var(--tile-sso);
+}
+
+.icon-passkey {
+  --tile: var(--tile-passkey);
+}
+
+.icon-phone {
+  --tile: var(--tile-phone);
+}
+
+.icon-social {
+  --tile: var(--tile-social);
+}
+
+.text {
+  display: grid;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.text small {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--ak-muted);
+}
+
+.fine {
+  font-size: 0.82rem;
+  text-align: center;
+  color: var(--ak-muted);
+}
