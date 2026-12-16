@@ -1,6 +1,6 @@
 // Classic login. All validation comes from auth-kit.js; this file only
-// decides what the demo says on success. Replace onSuccess with a real
-// fetch() to your backend when you wire it up.
+// decides what the demo says on success. Replace onSuccess with a request
+// to your own backend when you wire it up.
 AuthKit.boot({
   form: {
     onSuccess: function (data) {
