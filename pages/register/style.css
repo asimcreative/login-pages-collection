@@ -1,0 +1,136 @@
+/* Register: wide card with an illustrated banner and diagonal-stripe backdrop. */
+
+:root {
+  --ak-bg: #ecf6f3;
+  --ak-accent: #0f766e;
+  --ak-accent-hover: #115e59;
+  --ak-focus: #0f766e;
+  --ak-radius: 18px;
+  --banner-a: #0f766e;
+  --banner-b: #0e7490;
+  --stripe: rgb(15 118 110 / 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ak-bg: #0a1715;
+    --ak-surface: #10221f;
+    --ak-text: #e3f2ee;
+    --ak-muted: #9fbab4;
+    --ak-border: #2c4a44;
+    --ak-field-bg: #0c1b19;
+    --ak-accent: #2dd4bf;
+    --ak-accent-hover: #5eead4;
+    --ak-on-accent: #04201c;
+    --ak-focus: #5eead4;
+    --ak-danger: #ff8f85;
+    --ak-success: #4ade80;
+    --ak-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+    --banner-a: #115e59;
+    --banner-b: #164e63;
+    --stripe: rgb(45 212 191 / 0.05);
+  }
+}
+
+:root[data-theme="dark"] {
+  --ak-bg: #0a1715;
+  --ak-surface: #10221f;
+  --ak-text: #e3f2ee;
+  --ak-muted: #9fbab4;
+  --ak-border: #2c4a44;
+  --ak-field-bg: #0c1b19;
+  --ak-accent: #2dd4bf;
+  --ak-accent-hover: #5eead4;
+  --ak-on-accent: #04201c;
+  --ak-focus: #5eead4;
+  --ak-danger: #ff8f85;
+  --ak-success: #4ade80;
+  --ak-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+  --banner-a: #115e59;
+  --banner-b: #164e63;
+  --stripe: rgb(45 212 191 / 0.05);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background:
+    repeating-linear-gradient(135deg, var(--stripe) 0 14px, transparent 14px 28px),
+    var(--ak-bg);
+}
+
+.page {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 0.5rem clamp(1rem, 4vw, 2rem) 1.5rem;
+}
+
+.card {
+  width: min(100%, 33rem);
+  overflow: hidden;
+  border-radius: var(--ak-radius);
+  background: var(--ak-surface);
+  box-shadow: var(--ak-shadow);
+}
+
+.banner {
+  position: relative;
+  padding: clamp(1.5rem, 5vw, 2.25rem) clamp(1.25rem, 5vw, 2.25rem) 2.5rem;
+  color: #fff;
+  background: linear-gradient(120deg, var(--banner-a), var(--banner-b));
+}
+
+.banner-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.banner-text {
+  position: relative;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.18);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.banner h1 {
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.banner h1 + p {
+  margin-top: 0.4rem;
+  opacity: 0.92;
+}
+
+.body {
+  padding: clamp(1.25rem, 5vw, 2.25rem);
+}
+
+.name-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1.1rem;
+}
+
+.switch {
+  font-size: 0.95rem;
+  text-align: center;
+  color: var(--ak-muted);
+}
+
+.switch a {
+  font-weight: 650;
+}
