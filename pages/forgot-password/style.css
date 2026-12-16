@@ -1,0 +1,168 @@
+/* Forgot password: warm, reassuring card with an illustrated key badge. */
+
+:root {
+  --ak-bg: #fdf4e7;
+  --ak-text: #2a1d0e;
+  --ak-muted: #6b5640;
+  --ak-border: #e3cfb4;
+  --ak-accent: #b45309;
+  --ak-accent-hover: #92400e;
+  --ak-focus: #b45309;
+  --ak-radius: 24px;
+  --ak-field-radius: 12px;
+  --ak-shadow: 0 2px 4px rgb(120 70 20 / 0.06), 0 24px 60px rgb(120 70 20 / 0.14);
+  --badge-ring: #fde7c4;
+  --badge-fill: #fbbf24;
+  --badge-ink: #4a2a06;
+  --badge-spark: #f59e0b;
+  --sun: rgb(251 191 36 / 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ak-bg: #17110a;
+    --ak-surface: #221a10;
+    --ak-text: #f6eadb;
+    --ak-muted: #c4ae93;
+    --ak-border: #4a3a26;
+    --ak-field-bg: #1a140c;
+    --ak-accent: #fbbf24;
+    --ak-accent-hover: #fcd34d;
+    --ak-on-accent: #241703;
+    --ak-focus: #fcd34d;
+    --ak-danger: #ff9b8f;
+    --ak-success: #6ee7a0;
+    --ak-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+    --badge-ring: #3a2a14;
+    --badge-fill: #f59e0b;
+    --badge-ink: #241703;
+    --badge-spark: #fbbf24;
+    --sun: rgb(245 158 11 / 0.16);
+  }
+}
+
+:root[data-theme="dark"] {
+  --ak-bg: #17110a;
+  --ak-surface: #221a10;
+  --ak-text: #f6eadb;
+  --ak-muted: #c4ae93;
+  --ak-border: #4a3a26;
+  --ak-field-bg: #1a140c;
+  --ak-accent: #fbbf24;
+  --ak-accent-hover: #fcd34d;
+  --ak-on-accent: #241703;
+  --ak-focus: #fcd34d;
+  --ak-danger: #ff9b8f;
+  --ak-success: #6ee7a0;
+  --ak-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+  --badge-ring: #3a2a14;
+  --badge-fill: #f59e0b;
+  --badge-ink: #241703;
+  --badge-spark: #fbbf24;
+  --sun: rgb(245 158 11 / 0.16);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(40rem 40rem at 50% -18rem, var(--sun), transparent 70%),
+    var(--ak-bg);
+}
+
+.page {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 2.5rem clamp(1rem, 4vw, 2rem) 1.5rem;
+}
+
+.card {
+  position: relative;
+  width: min(100%, 25rem);
+  padding: 4.25rem clamp(1.25rem, 6vw, 2.5rem) clamp(1.5rem, 5vw, 2.25rem);
+  border-radius: var(--ak-radius);
+  background: var(--ak-surface);
+  box-shadow: var(--ak-shadow);
+  text-align: center;
+}
+
+.badge {
+  position: absolute;
+  top: -3.25rem;
+  left: 50%;
+  width: 6.5rem;
+  height: 6.5rem;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 10px 18px rgb(180 83 9 / 0.25));
+  animation: bob 4s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+h1,
+h2 {
+  font-size: clamp(1.4rem, 5vw, 1.7rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+h2:focus {
+  outline: none;
+}
+
+.lead {
+  margin: 0.6rem 0 1.6rem;
+  color: var(--ak-muted);
+}
+
+.ak-form {
+  text-align: start;
+}
+
+.sent .lead {
+  margin-bottom: 0.75rem;
+}
+
+.sent strong {
+  color: var(--ak-text);
+  word-break: break-all;
+}
+
+.demo-note {
+  display: inline-block;
+  margin-bottom: 1.4rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ak-accent) 14%, transparent);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.sent-actions {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.switch {
+  margin-top: 1.6rem;
+  font-size: 0.95rem;
+}
+
+.switch a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 650;
+}
+
+.switch svg {
+  width: 1.1em;
+  height: 1.1em;
+}
