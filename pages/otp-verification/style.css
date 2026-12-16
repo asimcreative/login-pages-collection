@@ -15,7 +15,7 @@
   --bubble-ink: #ffffff;
   --spark: #c084fc;
   --cell-bg: #faf8ff;
-  --cell: clamp(2.5rem, 12.5vw, 3.25rem);
+  --cell: clamp(2.25rem, 10.5vw, 3.25rem);
 }
 
 @media (prefers-color-scheme: dark) {
