@@ -181,7 +181,416 @@
     return local.slice(0, keep) + '***' + email.slice(at);
   }
 
+  /* ------------------------------------------------------------------ */
+  /* Browser helpers. Every function below needs a DOM.                  */
+  /* ------------------------------------------------------------------ */
+
+  var DEFAULT_MESSAGES = {
+    required: 'Please enter your {label}.',
+    requiredCheckbox: 'Please tick this box to continue.',
+    email: 'Enter an email address like name@example.com.',
+    minLength: 'Use at least {min} characters.',
+    pattern: 'Please use the format shown.',
+    weak: 'Choose a stronger password: add length, capitals, numbers or symbols.',
+    mismatch: 'The passwords do not match.',
+    summaryOne: 'Please fix the highlighted field.',
+    summaryMany: 'Please fix the {count} highlighted fields.',
+    success: 'Demo only: everything looks good, but nothing was sent anywhere.',
+  };
+
+  var THEME_KEY = 'lpc-theme';
+
+  function each(list, fn) {
+    Array.prototype.forEach.call(list, fn);
+  }
+
+  function extend(target) {
+    for (var i = 1; i < arguments.length; i++) {
+      var source = arguments[i] || {};
+      for (var key in source) {
+        if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
+      }
+    }
+    return target;
+  }
+
+  /** Light/dark switch. Saves the choice so every page in the gallery shares it. */
+  function currentTheme() {
+    var html = document.documentElement;
+    var chosen = html.getAttribute('data-theme');
+    if (chosen === 'light' || chosen === 'dark') return chosen;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function initThemeToggles() {
+    var buttons = document.querySelectorAll('[data-theme-toggle]');
+    function sync() {
+      var dark = currentTheme() === 'dark';
+      each(buttons, function (button) { button.setAttribute('aria-pressed', String(dark)); });
+    }
+    each(buttons, function (button) {
+      button.addEventListener('click', function () {
+        var next = currentTheme() === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* private mode */ }
+        sync();
+      });
+    });
+    if (window.matchMedia) {
+      var query = window.matchMedia('(prefers-color-scheme: dark)');
+      if (query.addEventListener) query.addEventListener('change', sync);
+    }
+    sync();
+  }
+
+  /** Show/hide buttons: <button data-password-toggle aria-controls="password">. */
+  function initPasswordToggles(scope, label) {
+    each((scope || document).querySelectorAll('[data-password-toggle]'), function (button) {
+      var input = document.getElementById(button.getAttribute('aria-controls'));
+      if (!input) return;
+      button.setAttribute('aria-pressed', 'false');
+      if (label) button.setAttribute('aria-label', label);
+      button.addEventListener('click', function () {
+        var reveal = input.type === 'password';
+        input.type = reveal ? 'text' : 'password';
+        button.setAttribute('aria-pressed', String(reveal));
+      });
+    });
+  }
+
+  function errorElementFor(field) {
+    var id = field.getAttribute('data-error') || field.id + '-error';
+    return document.getElementById(id);
+  }
+
+  function setFieldError(field, message) {
+    field.setAttribute('aria-invalid', 'true');
+    var target = errorElementFor(field);
+    if (target) target.textContent = message;
+  }
+
+  function clearFieldError(field) {
+    field.removeAttribute('aria-invalid');
+    var target = errorElementFor(field);
+    if (target) target.textContent = '';
+  }
+
+  /** Writes to a role="status" region. Clears first so repeats are re-read. */
+  function announce(region, message, kind) {
+    if (!region) return;
+    region.textContent = '';
+    region.removeAttribute('data-kind');
+    window.setTimeout(function () {
+      region.setAttribute('data-kind', kind || 'info');
+      region.textContent = message;
+    }, 40);
+  }
+
+  function labelFor(field) {
+    if (field.getAttribute('data-label')) return field.getAttribute('data-label');
+    var label = field.id ? document.querySelector('label[for="' + field.id + '"]') : null;
+    var text = label ? label.textContent.replace(/\s+/g, ' ').trim() : field.name;
+    return text.charAt(0).toLowerCase() + text.slice(1);
+  }
+
+  function rulesFor(field, form) {
+    var rules = {};
+    if (field.required) rules.required = true;
+    if (field.type === 'checkbox') rules.checkbox = true;
+    if (field.type === 'email') rules.type = 'email';
+    if (field.minLength > 0) rules.minLength = field.minLength;
+    if (field.getAttribute('pattern')) rules.pattern = field.getAttribute('pattern');
+    if (field.getAttribute('data-strength-min')) rules.strengthMin = Number(field.getAttribute('data-strength-min'));
+    if (field.getAttribute('data-match')) {
+      var other = form.querySelector('#' + field.getAttribute('data-match'));
+      rules.match = other ? other.value : '';
+    }
+    return rules;
+  }
+
+  function messageFor(field, code, rules, messages) {
+    var key = code === 'required' && rules.checkbox ? 'requiredCheckbox' : code;
+    var override = field.getAttribute('data-msg-' + code.toLowerCase());
+    var template = override || messages[key] || messages.required;
+    return formatMessage(template, { label: labelFor(field), min: rules.minLength || '' });
+  }
+
+  /**
+   * Accessible client-side validation for a <form novalidate>.
+   * Errors go into #<field id>-error (referenced by aria-describedby), the
+   * field gets aria-invalid, the first invalid field is focused and a short
+   * summary is written to the form's [data-status] live region.
+   *
+   * options: messages, status, delay, validate(field) -> message|'',
+   *          onSuccess(data, form) -> string | false
+   */
+  function attachValidation(form, options) {
+    var opts = options || {};
+    var messages = extend({}, DEFAULT_MESSAGES, opts.messages);
+    var status = opts.status || form.querySelector('[data-status]');
+    var attempted = false;
+    var busy = false;
+
+    form.setAttribute('novalidate', '');
+
+    function isField(el) {
+      return !!el && !!el.name && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) &&
+        el.type !== 'hidden' && !el.disabled && !el.closest('[hidden]') &&
+        !el.hasAttribute('data-skip-validation');
+    }
+
+    function fields() {
+      return Array.prototype.filter.call(form.elements, isField);
+    }
+
+    function check(field) {
+      var rules = rulesFor(field, form);
+      var code = validateValue(field.type === 'checkbox' ? field.checked : field.value, rules);
+      var message = code ? messageFor(field, code, rules, messages) : '';
+      if (!message && opts.validate) message = opts.validate(field) || '';
+      if (message) {
+        setFieldError(field, message);
+        return false;
+      }
+      clearFieldError(field);
+      return true;
+    }
+
+    form.addEventListener('focusout', function (event) {
+      var field = event.target;
+      if (isField(field) && field.type !== 'checkbox' && (attempted || field.value)) check(field);
+    });
+
+    form.addEventListener('input', function (event) {
+      var field = event.target;
+      if (!isField(field)) return;
+      if (field.getAttribute('aria-invalid') === 'true') check(field);
+      if (field.id) {
+        each(form.querySelectorAll('[data-match="' + field.id + '"]'), function (dependent) {
+          if (dependent.value && (attempted || dependent.getAttribute('aria-invalid') === 'true')) check(dependent);
+        });
+      }
+    });
+
+    form.addEventListener('change', function (event) {
+      if (event.target.type === 'checkbox' && isField(event.target) && attempted) check(event.target);
+    });
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (busy) return;
+      attempted = true;
+
+      var invalid = fields().filter(function (field) { return !check(field); });
+      if (invalid.length) {
+        invalid[0].focus();
+        announce(status, invalid.length === 1
+          ? messages.summaryOne
+          : formatMessage(messages.summaryMany, { count: invalid.length }), 'error');
+        return;
+      }
+
+      var button = event.submitter || form.querySelector('[type="submit"]');
+      busy = true;
+      form.setAttribute('aria-busy', 'true');
+      if (button) button.classList.add('is-loading');
+
+      window.setTimeout(function () {
+        busy = false;
+        form.removeAttribute('aria-busy');
+        if (button) button.classList.remove('is-loading');
+        var data = {};
+        fields().forEach(function (field) {
+          data[field.name] = field.type === 'checkbox' ? field.checked : field.value;
+        });
+        var result = opts.onSuccess ? opts.onSuccess(data, form) : undefined;
+        if (result !== false) announce(status, typeof result === 'string' ? result : messages.success, 'success');
+      }, opts.delay == null ? 650 : opts.delay);
+    });
+
+    return {
+      setMessages: function (next) {
+        messages = extend({}, DEFAULT_MESSAGES, next);
+        if (attempted) fields().forEach(check);
+      },
+      reset: function () {
+        attempted = false;
+        fields().forEach(clearFieldError);
+        if (status) { status.textContent = ''; status.removeAttribute('data-kind'); }
+      },
+      check: check,
+    };
+  }
+
+  /**
+   * Live strength meter. Markup: an element with data-strength-for="<input id>"
+   * containing [data-strength-text] and optional <li data-check="length|lower|upper|number|symbol">.
+   */
+  function initStrengthMeter(input, options) {
+    var opts = options || {};
+    var root = opts.root || document.querySelector('[data-strength-for="' + input.id + '"]');
+    if (!root) return null;
+    var text = root.querySelector('[data-strength-text]');
+    var checks = root.querySelectorAll('[data-check]');
+    function update() {
+      var labels = opts.labels || STRENGTH_LABELS;
+      var result = passwordStrength(input.value);
+      root.setAttribute('data-score', input.value ? String(result.score) : '');
+      if (text) {
+        text.textContent = input.value
+          ? formatMessage(opts.template || 'Password strength: {label}', { label: labels[result.score] })
+          : (opts.emptyText || '');
+      }
+      each(checks, function (item) {
+        var met = !!result.checks[item.getAttribute('data-check')];
+        item.classList.toggle('is-met', met);
+        var state = item.querySelector('[data-check-state]');
+        if (state) state.textContent = met ? (opts.metText || 'Done: ') : '';
+      });
+    }
+    input.addEventListener('input', update);
+    update();
+    return { update: update };
+  }
+
+  /**
+   * One-digit-per-box code input: auto-advance, paste a whole code into any
+   * box, Backspace steps back, arrow keys / Home / End move between boxes.
+   */
+  function initOtpGroup(container, options) {
+    var opts = options || {};
+    var inputs = Array.prototype.slice.call(container.querySelectorAll('input'));
+
+    function values() { return inputs.map(function (input) { return input.value; }); }
+
+    function render(next) {
+      inputs.forEach(function (input, i) {
+        input.value = next[i] || '';
+        input.setAttribute('data-prev', input.value);
+        input.classList.toggle('is-filled', !!input.value);
+      });
+    }
+
+    function focusAt(index) {
+      var target = inputs[Math.max(0, Math.min(index, inputs.length - 1))];
+      if (target) {
+        target.focus();
+        if (target.select) target.select();
+      }
+    }
+
+    function changed() {
+      var current = values();
+      if (opts.onChange) opts.onChange(current);
+      if (opts.onComplete && isCompleteCode(current)) opts.onComplete(current.join(''));
+    }
+
+    function apply(result) {
+      render(result.values);
+      focusAt(result.focusIndex);
+      changed();
+    }
+
+    inputs.forEach(function (input, index) {
+      input.addEventListener('input', function () {
+        var typed = input.value;
+        var previous = input.getAttribute('data-prev') || '';
+        if (previous && typed.length === 2 && typed.indexOf(previous) !== -1) typed = typed.replace(previous, '');
+        var current = values();
+        current[index] = '';
+        var result = fillDigits(current, index, typed);
+        if (!onlyDigits(typed)) result.values[index] = '';
+        apply(result);
+      });
+
+      input.addEventListener('keydown', function (event) {
+        var key = event.key;
+        if (key === 'Backspace') {
+          event.preventDefault();
+          apply(backspaceDigits(values(), index));
+        } else if (key === 'Delete') {
+          event.preventDefault();
+          var cleared = values();
+          cleared[index] = '';
+          apply({ values: cleared, focusIndex: index });
+        } else if (key === 'ArrowLeft' || key === 'ArrowRight') {
+          event.preventDefault();
+          focusAt(index + (key === 'ArrowLeft' ? -1 : 1));
+        } else if (key === 'Home' || key === 'End') {
+          event.preventDefault();
+          focusAt(key === 'Home' ? 0 : inputs.length - 1);
+        }
+      });
+
+      input.addEventListener('paste', function (event) {
+        var clip = event.clipboardData || window.clipboardData;
+        if (!clip) return;
+        event.preventDefault();
+        apply(fillDigits(values(), index, clip.getData('text')));
+      });
+
+      input.addEventListener('focus', function () {
+        if (input.select) input.select();
+      });
+    });
+
+    return {
+      inputs: inputs,
+      values: values,
+      code: function () { return values().join(''); },
+      focus: focusAt,
+      clear: function () { render(inputs.map(function () { return ''; })); focusAt(0); },
+    };
+  }
+
+  /**
+   * Turns a "Resend code" button into a countdown. Uses aria-disabled
+   * (not disabled) so keyboard focus is never lost.
+   */
+  function startCountdown(button, seconds, options) {
+    var opts = options || {};
+    if (!button.hasAttribute('data-idle-text')) button.setAttribute('data-idle-text', button.textContent.trim());
+    var left = seconds;
+    var timer = null;
+    function finish() {
+      window.clearInterval(timer);
+      button.removeAttribute('aria-disabled');
+      button.textContent = opts.idleText || button.getAttribute('data-idle-text');
+      if (opts.onDone) opts.onDone();
+    }
+    function tick() {
+      if (left <= 0) { finish(); return; }
+      button.textContent = formatMessage(opts.template || 'Resend in {time}', { time: formatCountdown(left) });
+      left--;
+    }
+    button.setAttribute('aria-disabled', 'true');
+    tick();
+    timer = window.setInterval(tick, 1000);
+    return { stop: finish, isRunning: function () { return button.getAttribute('aria-disabled') === 'true'; } };
+  }
+
+  /** Theme switch + password toggles + validation for every form[data-auth-form]. */
+  function boot(options) {
+    var opts = options || {};
+    initThemeToggles();
+    initPasswordToggles(document, opts.passwordLabel);
+    return Array.prototype.map.call(document.querySelectorAll('form[data-auth-form]'), function (form) {
+      return attachValidation(form, opts.form);
+    });
+  }
+
   return {
+    boot: boot,
+    attachValidation: attachValidation,
+    initThemeToggles: initThemeToggles,
+    initPasswordToggles: initPasswordToggles,
+    initStrengthMeter: initStrengthMeter,
+    initOtpGroup: initOtpGroup,
+    startCountdown: startCountdown,
+    setFieldError: setFieldError,
+    clearFieldError: clearFieldError,
+    announce: announce,
+    DEFAULT_MESSAGES: DEFAULT_MESSAGES,
     isEmail: isEmail,
     passwordStrength: passwordStrength,
     validateValue: validateValue,
