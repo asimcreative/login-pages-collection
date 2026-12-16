@@ -52,6 +52,9 @@ Open <http://127.0.0.1:8080/>. `npm start` runs a tiny zero-dependency static se
 2. Change the colours with the CSS variables at the top of its `style.css`.
 3. Replace the demo `onSuccess` in its `script.js` with a call to your server.
 4. Update the links to the other demo pages (forgot password, register) to your own URLs.
+5. Remove the demo-only parts: the `<p class="ak-demo-banner">` notice at the top of `<body>` and the `<meta name="robots" content="noindex">` tag.
+
+Every demo page with a password field shows a "Demo page. This form does not send any data." banner and is kept out of search results with `noindex`, so nobody mistakes a demo for a real sign-in page. The demo forms never post anywhere: `AuthKit` cancels the submit and only shows a message.
 
 ### Connect it to your backend
 

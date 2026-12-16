@@ -207,3 +207,41 @@ test('no tool or assistant names appear in the project', () => {
   }
   assert.deepEqual(problems, []);
 });
+
+// Realistic sign-in pages on a shared host can be mistaken for phishing, so
+// every demo page with a password field says plainly that it is a demo, keeps
+// out of search results, and its forms never post anywhere.
+const BANNER = 'Demo page. This form does not send any data.';
+
+test('pages with a password field show the demo banner and are noindex', () => {
+  const withPassword = designs.filter((d) => /type="password"/.test(read(join(pagesDir, d, 'index.html'))));
+  assert.ok(withPassword.length >= 8, `expected the 8 password pages, found ${withPassword.length}`);
+  for (const design of designs) {
+    const html = read(join(pagesDir, design, 'index.html'));
+    const robots = /<meta name="robots" content="noindex">/.test(html);
+    if (withPassword.includes(design)) {
+      const banner = html.match(/<body>\s*<p class="ak-demo-banner" role="note">([\s\S]*?)<\/p>/);
+      assert.ok(banner, `${design}: demo banner must be the first element in <body>`);
+      assert.ok(banner[1].includes(BANNER), `${design}: banner text`);
+      assert.ok(robots, `${design}: missing <meta name="robots" content="noindex">`);
+    } else {
+      assert.ok(!robots, `${design}: noindex is only for the login and register demos`);
+    }
+  }
+  assert.doesNotMatch(read(join(root, 'index.html')), /noindex/, 'the gallery itself stays indexable');
+  assert.match(read(join(root, 'shared', 'auth-kit.css')), /\.ak-demo-banner\s*\{/);
+});
+
+test('demo forms never post anywhere: local action only, handled by AuthKit', () => {
+  const kit = read(join(root, 'shared', 'auth-kit.js'));
+  assert.match(kit, /form\.addEventListener\('submit', function \(event\) \{\s*event\.preventDefault\(\);/);
+  for (const design of designs) {
+    const html = read(join(pagesDir, design, 'index.html'));
+    for (const form of tags(html, 'form')) {
+      assert.match(form, /\bdata-auth-form\b/, `${design}: form is not handled by AuthKit`);
+      const action = form.match(/\baction="([^"]*)"/);
+      assert.ok(!action || action[1] === '#', `${design}: form action must stay "#", got ${action && action[1]}`);
+    }
+    assert.match(html, /<script src="auth-kit\.js"><\/script>/, `${design}: auth-kit.js not loaded`);
+  }
+});
