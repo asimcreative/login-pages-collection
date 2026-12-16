@@ -1,0 +1,190 @@
+/* Minimal: no card, no colour, underline fields and big type. */
+
+:root {
+  --ak-font: "Helvetica Neue", "Inter", "Segoe UI", system-ui, Arial, sans-serif;
+  --ak-bg: #fafaf7;
+  --ak-surface: #fafaf7;
+  --ak-text: #111111;
+  --ak-muted: #5c5c5c;
+  --ak-border: #111111;
+  --ak-field-bg: transparent;
+  --ak-accent: #111111;
+  --ak-accent-hover: #333333;
+  --ak-on-accent: #fafaf7;
+  --ak-focus: #111111;
+  --ak-danger: #b3261e;
+  --ak-field-radius: 0;
+  --signal: #e4572e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ak-bg: #0f0f0f;
+    --ak-surface: #0f0f0f;
+    --ak-text: #f2f2ee;
+    --ak-muted: #a8a8a2;
+    --ak-border: #f2f2ee;
+    --ak-accent: #f2f2ee;
+    --ak-accent-hover: #d6d6d0;
+    --ak-on-accent: #0f0f0f;
+    --ak-focus: #f2f2ee;
+    --ak-danger: #ff8a80;
+    --ak-success: #7ee2a8;
+    --signal: #ff7a50;
+  }
+}
+
+:root[data-theme="dark"] {
+  --ak-bg: #0f0f0f;
+  --ak-surface: #0f0f0f;
+  --ak-text: #f2f2ee;
+  --ak-muted: #a8a8a2;
+  --ak-border: #f2f2ee;
+  --ak-accent: #f2f2ee;
+  --ak-accent-hover: #d6d6d0;
+  --ak-on-accent: #0f0f0f;
+  --ak-focus: #f2f2ee;
+  --ak-danger: #ff8a80;
+  --ak-success: #7ee2a8;
+  --signal: #ff7a50;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.ak-theme {
+  border-color: transparent;
+  background: transparent;
+}
+
+.page {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  padding: 1rem clamp(1.25rem, 6vw, 4rem) 2rem;
+}
+
+.column {
+  width: min(100%, 24rem);
+  margin-inline: auto;
+}
+
+.mark {
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--signal);
+}
+
+h1 {
+  margin-bottom: 2.5rem;
+  font-size: clamp(2.75rem, 12vw, 4.25rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.dot {
+  color: var(--signal);
+}
+
+.ak-form {
+  gap: 1.75rem;
+}
+
+.ak-field > label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.num {
+  margin-inline-end: 0.5rem;
+  color: var(--ak-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ak-input {
+  min-height: 3rem;
+  padding-inline: 0;
+  border-width: 0 0 1px;
+  font-size: 1.15rem;
+}
+
+.ak-password .ak-input {
+  padding-inline-end: 2.75rem;
+}
+
+.ak-reveal {
+  inset-inline-end: -0.4rem;
+}
+
+.ak-input:hover {
+  border-color: var(--ak-text);
+}
+
+.ak-input:focus-visible {
+  border-color: var(--ak-focus);
+  box-shadow: 0 2px 0 0 var(--ak-focus);
+}
+
+.ak-input[aria-invalid="true"],
+.ak-input[aria-invalid="true"]:focus-visible {
+  border-color: var(--ak-danger);
+  box-shadow: 0 2px 0 0 var(--ak-danger);
+}
+
+.ak-error::before {
+  border-radius: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.actions a {
+  color: var(--ak-text);
+  font-size: 0.95rem;
+}
+
+.ak-btn {
+  min-width: 10rem;
+  justify-content: space-between;
+  padding-inline: 1.25rem 1rem;
+}
+
+.ak-btn svg {
+  transition: transform 0.2s ease;
+}
+
+.ak-btn:hover svg {
+  transform: translateX(4px);
+}
+
+.ak-status {
+  border-radius: 0;
+}
+
+.switch {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid color-mix(in srgb, var(--ak-text) 20%, transparent);
+  color: var(--ak-muted);
+}
+
+.switch a {
+  color: var(--ak-text);
+  font-weight: 600;
+}
+
+.ak-credit {
+  text-align: start;
+  padding-inline: clamp(1.25rem, 6vw, 4rem);
+}

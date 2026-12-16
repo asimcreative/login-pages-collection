@@ -289,7 +289,13 @@
   function labelFor(field) {
     if (field.getAttribute('data-label')) return field.getAttribute('data-label');
     var label = field.id ? document.querySelector('label[for="' + field.id + '"]') : null;
-    var text = label ? label.textContent.replace(/\s+/g, ' ').trim() : field.name;
+    var text = field.name;
+    if (label) {
+      // Ignore decorative parts such as step numbers marked aria-hidden.
+      var copy = label.cloneNode(true);
+      each(copy.querySelectorAll('[aria-hidden="true"]'), function (node) { node.parentNode.removeChild(node); });
+      text = copy.textContent.replace(/\s+/g, ' ').trim();
+    }
     return text.charAt(0).toLowerCase() + text.slice(1);
   }
 
