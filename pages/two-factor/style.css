@@ -199,7 +199,7 @@ h1 {
   font-size: 0.95rem;
 }
 
-.ak-error {
+.code-group .ak-error {
   width: fit-content;
   margin-inline: auto;
   text-align: start;
