@@ -1,6 +1,36 @@
-// Gallery: theme switch (shared with every design) and type filter.
+// Gallery: light/dark switch and type filter. The switch uses the same
+// localStorage key as the designs ("lpc-theme"), so a local copy shares it.
 (function () {
-  AuthKit.initThemeToggles();
+  var THEME_KEY = 'lpc-theme';
+  var html = document.documentElement;
+  var toggles = document.querySelectorAll('[data-theme-toggle]');
+
+  function currentTheme() {
+    var chosen = html.getAttribute('data-theme');
+    if (chosen === 'light' || chosen === 'dark') return chosen;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function syncToggles() {
+    var dark = currentTheme() === 'dark';
+    Array.prototype.forEach.call(toggles, function (button) {
+      button.setAttribute('aria-pressed', String(dark));
+    });
+  }
+
+  Array.prototype.forEach.call(toggles, function (button) {
+    button.addEventListener('click', function () {
+      var next = currentTheme() === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* private mode */ }
+      syncToggles();
+    });
+  });
+  if (window.matchMedia) {
+    var query = window.matchMedia('(prefers-color-scheme: dark)');
+    if (query.addEventListener) query.addEventListener('change', syncToggles);
+  }
+  syncToggles();
 
   var buttons = document.querySelectorAll('[data-filter]');
   var cards = document.querySelectorAll('.grid > .card');

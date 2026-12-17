@@ -2,31 +2,33 @@
 
 Login Pages Collection is a free, open-source set of twelve accessible **login, sign-up, password reset, OTP, magic link and two-factor** page templates in plain HTML, modern CSS and vanilla JavaScript for developers who need a ready-made sign-in screen for a web app, admin panel or SaaS. Every design is one self-contained folder with client-side validation built in. No frameworks, no CDN, no build step, no backend. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
-**Live demo:** <https://asimcreative.github.io/login-pages-collection/> · **Get it:** `git clone https://github.com/asimcreative/login-pages-collection.git`
+**Gallery of screenshots:** <https://asimcreative.github.io/login-pages-collection/> · **Download:** [ZIP](https://github.com/asimcreative/login-pages-collection/archive/refs/heads/main.zip) or `git clone https://github.com/asimcreative/login-pages-collection.git`
+
+The login and sign-up templates are not published as live pages, so they can't be mistaken for a real sign-in page; download the repository or open the files locally to try them.
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![No dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen.svg)
 ![HTML, CSS, JS](https://img.shields.io/badge/stack-HTML%20%7C%20CSS%20%7C%20JS-orange.svg)
 [![CI](https://github.com/asimcreative/login-pages-collection/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/login-pages-collection/actions/workflows/ci.yml)
 
-![Login Pages Collection gallery showing previews of the classic login, create account, forgot password, SMS code, magic link and two-step verification designs](docs/screenshot.png)
+![Login Pages Collection gallery showing screenshots of the classic login, create account, forgot password, SMS code, magic link and two-step verification designs](docs/screenshot.png)
 
 ## The designs
 
-| # | Design | What it shows | Demo |
-|---|--------|---------------|------|
-| 1 | Classic login | Centered card, email + password, show/hide toggle, remember me | [open](https://asimcreative.github.io/login-pages-collection/pages/classic-login/) |
-| 2 | Create account | Sign-up with live password strength meter, checklist, confirm password, terms | [open](https://asimcreative.github.io/login-pages-collection/pages/register/) |
-| 3 | Forgot password | Reset request, "check your inbox" view, resend countdown | [open](https://asimcreative.github.io/login-pages-collection/pages/forgot-password/) |
-| 4 | SMS code verification | One real `autocomplete="one-time-code"` input drawn as six boxes, auto-submit | [open](https://asimcreative.github.io/login-pages-collection/pages/otp-verification/) |
-| 5 | Magic link | Passwordless email sign-in, envelope opens on success | [open](https://asimcreative.github.io/login-pages-collection/pages/magic-link/) |
-| 6 | Two-step verification | Six code boxes: auto-advance, paste, Backspace, arrow keys, recovery code mode | [open](https://asimcreative.github.io/login-pages-collection/pages/two-factor/) |
-| 7 | Split screen | SVG landscape and testimonial beside the form, stacks on phones | [open](https://asimcreative.github.io/login-pages-collection/pages/split-screen/) |
-| 8 | Glassmorphism | Frosted card over drifting colour blobs, solid fallback | [open](https://asimcreative.github.io/login-pages-collection/pages/glassmorphism/) |
-| 9 | Minimal | Typographic, underline fields, no card | [open](https://asimcreative.github.io/login-pages-collection/pages/minimal/) |
-| 10 | SSO and social buttons | Single sign-on, passkey, phone and social buttons with generic icons, plus email | [open](https://asimcreative.github.io/login-pages-collection/pages/social-buttons/) |
-| 11 | Urdu and English (RTL) | Bilingual page, right-to-left layout, translated errors, language switch | [open](https://asimcreative.github.io/login-pages-collection/pages/bilingual-rtl/) |
-| 12 | Dark neon | Dark-only synthwave style with glow and a moving perspective grid | [open](https://asimcreative.github.io/login-pages-collection/pages/dark-neon/) |
+| # | Design | What it shows | Screenshot | Source |
+|---|--------|---------------|------------|--------|
+| 1 | Classic login | Centered card, email + password, show/hide toggle, remember me | [screenshot](docs/classic-login.webp) | [pages/classic-login/](pages/classic-login/index.html) |
+| 2 | Create account | Sign-up with live password strength meter, checklist, confirm password, terms | [screenshot](docs/register.webp) | [pages/register/](pages/register/index.html) |
+| 3 | Forgot password | Reset request, "check your inbox" view, resend countdown | [screenshot](docs/forgot-password.webp) | [pages/forgot-password/](pages/forgot-password/index.html) |
+| 4 | SMS code verification | One real `autocomplete="one-time-code"` input drawn as six boxes, auto-submit | [screenshot](docs/otp-verification.webp) | [pages/otp-verification/](pages/otp-verification/index.html) |
+| 5 | Magic link | Passwordless email sign-in, envelope opens on success | [screenshot](docs/magic-link.webp) | [pages/magic-link/](pages/magic-link/index.html) |
+| 6 | Two-step verification | Six code boxes: auto-advance, paste, Backspace, arrow keys, recovery code mode | [screenshot](docs/two-factor.webp) | [pages/two-factor/](pages/two-factor/index.html) |
+| 7 | Split screen | SVG landscape and testimonial beside the form, stacks on phones | [screenshot](docs/split-screen.webp) | [pages/split-screen/](pages/split-screen/index.html) |
+| 8 | Glassmorphism | Frosted card over drifting colour blobs, solid fallback | [screenshot](docs/glassmorphism.webp) | [pages/glassmorphism/](pages/glassmorphism/index.html) |
+| 9 | Minimal | Typographic, underline fields, no card | [screenshot](docs/minimal.webp) | [pages/minimal/](pages/minimal/index.html) |
+| 10 | SSO and social buttons | Single sign-on, passkey, phone and social buttons with generic icons, plus email | [screenshot](docs/social-buttons.webp) | [pages/social-buttons/](pages/social-buttons/index.html) |
+| 11 | Urdu and English (RTL) | Bilingual page, right-to-left layout, translated errors, language switch | [screenshot](docs/bilingual-rtl.webp) | [pages/bilingual-rtl/](pages/bilingual-rtl/index.html) |
+| 12 | Dark neon | Dark-only synthwave style with glow and a moving perspective grid | [screenshot](docs/dark-neon.webp) | [pages/dark-neon/](pages/dark-neon/index.html) |
 
 ## Features
 
@@ -57,7 +59,7 @@ Open <http://127.0.0.1:8080/>. `npm start` runs a tiny zero-dependency static se
 4. Update the links to the other demo pages (forgot password, register) to your own URLs.
 5. Remove the demo-only parts: the `<p class="ak-demo-banner">` notice at the top of `<body>` and the `<meta name="robots" content="noindex">` tag.
 
-Every demo page with a password field shows a "Demo page. This form does not send any data." banner and is kept out of search results with `noindex`, so nobody mistakes a demo for a real sign-in page. The demo forms never post anywhere: `AuthKit` cancels the submit and only shows a message.
+Every demo page with a password field shows a "Demo page. This form does not send any data." banner and is kept out of search results with `noindex`, so nobody mistakes a demo for a real sign-in page. The demo forms never post anywhere: `AuthKit` cancels the submit and only shows a message. The pages are also not published on GitHub Pages: the site only shows the gallery with a screenshot of each design (see [Publishing](#publishing)).
 
 ### Connect it to your backend
 
@@ -152,11 +154,16 @@ See `pages/bilingual-rtl/`. Text nodes carry `data-i18n` keys, the switch sets `
 
 The SSO and social design uses generic inline SVG icons on purpose. If you add real providers, use their official button assets and follow their brand guidelines.
 
+## Publishing
+
+GitHub Pages is deployed by `.github/workflows/pages.yml`, which runs `npm run build:pages` (`scripts/build-pages.mjs`). The build copies only the gallery (`index.html`), `assets/` and the screenshots in `docs/` into `_site/`, and fails if any published file contains a password input, a form or a link into `pages/`. The workflow then checks `_site/` for password inputs once more before it deploys. The designs in `pages/` stay in the repository for download.
+
 ## Project structure
 
 ```
-index.html              Gallery (GitHub Pages entry point)
-assets/                 Gallery styles and filter script
+index.html              Gallery of screenshots (GitHub Pages entry point)
+assets/                 Gallery styles, theme switch and filter script
+docs/                   Screenshot of each design (light theme) and of the gallery
 pages/<design>/
   index.html            The page
   style.css             Design-specific styles and colour variables
@@ -169,6 +176,7 @@ shared/
 scripts/
   serve.mjs             Local preview server
   sync.mjs              Copies the shared kit into every design
+  build-pages.mjs       Builds the published site (gallery and screenshots only)
 test/
   auth-kit.test.mjs     Unit tests for the validation and code-input logic
   site.test.mjs         Links, external requests, labels, page basics
@@ -182,7 +190,7 @@ npm install
 npm test
 ```
 
-`npm test` runs [html-validate](https://html-validate.org/) on every page and then the Node test runner. The tests check the validation, password strength and code-box logic, that every internal link and file reference resolves, that nothing loads from another origin, that every form control has a label, and that each design folder is complete. They make no network requests.
+`npm test` runs [html-validate](https://html-validate.org/) on every page and then the Node test runner. The tests check the validation, password strength and code-box logic, that every internal link and file reference resolves, that nothing loads from another origin, that every form control has a label, that each design folder is complete, and that the published gallery has no forms, password inputs or links into `pages/`. They make no network requests.
 
 ## FAQ
 
@@ -192,7 +200,11 @@ Yes. All 12 designs are open source under the [MIT licence](LICENSE), so you can
 
 ### Do the login forms send any data?
 
-No. Every form is a demo: `AuthKit` validates the fields, cancels the submit and shows a message. Replace the demo `onSuccess` handler in `script.js` with a request to your own server; see [Connect it to your backend](#connect-it-to-your-backend).
+No. `AuthKit` validates the fields, cancels the submit and shows a message. Replace the demo `onSuccess` handler in `script.js` with a request to your own server; see [Connect it to your backend](#connect-it-to-your-backend).
+
+### Can I try the login pages online?
+
+Not on the project site. It shows a screenshot of each design instead of the live page, so a template can't be mistaken for a real sign-in page. [Download the ZIP](https://github.com/asimcreative/login-pages-collection/archive/refs/heads/main.zip) or clone the repository, then run `npm start` or open any `pages/<design>/index.html` in your browser.
 
 ### Why do the demo pages say "Demo page. This form does not send any data."?
 
