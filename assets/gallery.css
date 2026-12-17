@@ -118,9 +118,7 @@ code {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  max-width: 76rem;
-  margin: 0 auto;
-  padding: 1rem clamp(1rem, 4vw, 2rem);
+  padding: 1rem clamp(16px, 3vw, 48px);
 }
 
 .logo {
@@ -232,10 +230,9 @@ code {
 
 .designs,
 .inside,
-.use {
-  max-width: 76rem;
-  margin: 0 auto;
-  padding: 1.5rem clamp(1rem, 4vw, 2rem);
+.use,
+.about {
+  padding: 1.5rem clamp(16px, 3vw, 48px);
 }
 
 .designs-head {
@@ -288,7 +285,7 @@ h2 {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
   gap: 1.25rem;
   margin: 0;
   padding: 0;
@@ -392,9 +389,48 @@ h2 {
 
 .steps {
   display: grid;
-  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
   margin: 1rem 0 0;
-  padding-inline-start: 1.4rem;
+  padding: 0;
+  list-style-position: inside;
+}
+
+.steps li {
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+/* About and FAQ ---------------------------------------------------------- */
+
+.about > p {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+.faq {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.faq div {
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.faq h3 {
+  margin-bottom: 0.3rem;
+  font-size: 1.05rem;
+}
+
+.faq p {
+  color: var(--muted);
 }
 
 .site-footer {

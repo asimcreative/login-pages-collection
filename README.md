@@ -1,13 +1,15 @@
-# Login Pages Collection
+# Login Pages Collection: 12 free HTML login and sign-up page templates
 
-Twelve accessible **login, sign-up, password reset, OTP, magic link and two-factor** page designs in plain HTML, modern CSS and vanilla JavaScript. Every design is one self-contained folder with client-side validation built in. No frameworks, no CDN, no build step, no backend.
+Login Pages Collection is a free, open-source set of twelve accessible **login, sign-up, password reset, OTP, magic link and two-factor** page templates in plain HTML, modern CSS and vanilla JavaScript for developers who need a ready-made sign-in screen for a web app, admin panel or SaaS. Every design is one self-contained folder with client-side validation built in. No frameworks, no CDN, no build step, no backend. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
-**Live demo:** <https://asimcreative.github.io/login-pages-collection/>
+**Live demo:** <https://asimcreative.github.io/login-pages-collection/> · **Get it:** `git clone https://github.com/asimcreative/login-pages-collection.git`
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![No dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen.svg)
 ![HTML, CSS, JS](https://img.shields.io/badge/stack-HTML%20%7C%20CSS%20%7C%20JS-orange.svg)
 [![CI](https://github.com/asimcreative/login-pages-collection/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/login-pages-collection/actions/workflows/ci.yml)
+
+![Login Pages Collection gallery showing previews of the classic login, create account, forgot password, SMS code, magic link and two-step verification designs](docs/screenshot.png)
 
 ## The designs
 
@@ -182,6 +184,28 @@ npm test
 
 `npm test` runs [html-validate](https://html-validate.org/) on every page and then the Node test runner. The tests check the validation, password strength and code-box logic, that every internal link and file reference resolves, that nothing loads from another origin, that every form control has a label, and that each design folder is complete. They make no network requests.
 
+## FAQ
+
+### Are these login page templates free?
+
+Yes. All 12 designs are open source under the [MIT licence](LICENSE), so you can use them in personal and commercial projects.
+
+### Do the login forms send any data?
+
+No. Every form is a demo: `AuthKit` validates the fields, cancels the submit and shows a message. Replace the demo `onSuccess` handler in `script.js` with a request to your own server; see [Connect it to your backend](#connect-it-to-your-backend).
+
+### Why do the demo pages say "Demo page. This form does not send any data."?
+
+So nobody mistakes a demo for a real sign-in page. Pages with a password field also carry `noindex`. Remove the banner and the `noindex` tag when you use a design in your own project.
+
+### Do I need a framework or a build step?
+
+No. Each design is one folder of plain HTML, CSS and vanilla JavaScript plus a copy of the tiny shared kit. It works straight from disk, with no CDN and no web fonts.
+
+### Is there an Urdu or right-to-left login page?
+
+Yes. The Urdu and English (RTL) design has a right-to-left layout, translated error messages and a language switch, using Nastaliq fonts already installed on the device.
+
 ## Browser support
 
 Current versions of Chrome, Edge, Firefox and Safari (desktop and mobile). The styles use `color-mix()`, logical properties and `backdrop-filter` (with a solid fallback), so browsers from 2023 onwards render everything as designed.
@@ -196,4 +220,6 @@ Issues and pull requests are welcome. Please keep new designs self-contained (on
 
 ## License
 
-[MIT](LICENSE) © 2026 Muhammad Asim Saleem. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
+[MIT](LICENSE) © 2026 Muhammad Asim Saleem.
+
+Built by [Asim Saleem](https://www.asimsaleem.dev).
