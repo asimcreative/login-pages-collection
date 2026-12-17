@@ -7,6 +7,7 @@ Twelve accessible **login, sign-up, password reset, OTP, magic link and two-fact
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![No dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen.svg)
 ![HTML, CSS, JS](https://img.shields.io/badge/stack-HTML%20%7C%20CSS%20%7C%20JS-orange.svg)
+[![CI](https://github.com/asimcreative/login-pages-collection/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/login-pages-collection/actions/workflows/ci.yml)
 
 ## The designs
 
