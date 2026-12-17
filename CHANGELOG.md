@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## 1.1.0 - 2026-12-17
+
+### Security
+
+- GitHub Pages no longer publishes the designs in `pages/`. A browser safety filter flagged the `github.io` host for deceptive pages, and realistic sign-in pages are the likely reason. The site is now deployed by a GitHub Actions workflow (`.github/workflows/pages.yml`) that publishes only the gallery, its assets and the screenshots, and fails if a published file has a password input. The designs stay in the repository for download.
+
+### Changed
+
+- The gallery shows a real screenshot of each design (light theme, `docs/<design>.webp`) with a "View the HTML source" link to GitHub and a link to download the repository ZIP, instead of linking to live pages. The gallery no longer loads the shared kit; it has its own small theme switch.
+- New tests check the screenshots, the source and download links, and that the gallery has no forms, password inputs or links into `pages/`. `docs/screenshot.png` shows the new gallery.
+
 ## 1.0.1 - 2026-12-16
 
 ### Security

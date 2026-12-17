@@ -1,6 +1,7 @@
 node_modules/
 npm-debug.log*
 screenshots/
+_site/
 .DS_Store
 Thumbs.db
 desktop.ini

@@ -171,11 +171,17 @@ test('the shared kit honours reduced motion', () => {
   assert.match(read(join(root, 'shared', 'auth-kit.css')), /prefers-reduced-motion: reduce/);
 });
 
-test('the gallery links every design and has SEO tags', () => {
+test('the gallery shows a screenshot and the source of every design and has SEO tags', () => {
   const html = read(join(root, 'index.html'));
   for (const design of designs) {
-    assert.ok(html.includes(`href="pages/${design}/index.html"`), `gallery is missing ${design}`);
+    assert.ok(html.includes(`<img src="docs/${design}.webp"`), `gallery is missing the ${design} screenshot`);
+    assert.ok(existsSync(join(root, 'docs', `${design}.webp`)), `docs/${design}.webp is missing`);
+    assert.ok(
+      html.includes(`href="https://github.com/asimcreative/login-pages-collection/blob/main/pages/${design}/index.html">View the HTML source</a>`),
+      `gallery is missing the source link for ${design}`,
+    );
   }
+  assert.match(html, /href="https:\/\/github\.com\/asimcreative\/login-pages-collection\/archive\/refs\/heads\/main\.zip"/, 'download link');
   assert.match(html, /<link rel="canonical" href="https:\/\/asimcreative\.github\.io\/login-pages-collection\/">/);
   for (const property of ['og:title', 'og:description', 'og:url', 'og:type']) {
     assert.match(html, new RegExp(`<meta property="${property}" content="[^"]+">`), property);
@@ -197,7 +203,7 @@ test('no tool or assistant names appear in the project', () => {
   const shortName = new RegExp('\\b' + 'A' + 'I' + '\\b');
   const problems = [];
   for (const file of files) {
-    if (!existsSync(file)) continue;
+    if (!existsSync(file) || /\.(png|webp|jpe?g|gif|ico)$/i.test(file)) continue;
     const text = read(file);
     const lower = text.toLowerCase();
     for (const word of words) {
@@ -230,6 +236,27 @@ test('pages with a password field show the demo banner and are noindex', () => {
   }
   assert.doesNotMatch(read(join(root, 'index.html')), /noindex/, 'the gallery itself stays indexable');
   assert.match(read(join(root, 'shared', 'auth-kit.css')), /\.ak-demo-banner\s*\{/);
+});
+
+// GitHub Pages publishes only the gallery and screenshots (scripts/build-pages.mjs),
+// never the designs themselves.
+test('the published gallery has no forms, password inputs or links into pages/', () => {
+  const html = read(join(root, 'index.html'));
+  assert.doesNotMatch(html, /type\s*=\s*["']?password/i);
+  assert.doesNotMatch(html, /<(form|input)\b/i);
+  assert.doesNotMatch(html, /(href|src)="(\.\/)?pages\//);
+  assert.doesNotMatch(html, /live demo/i);
+  for (const file of listFiles(join(root, 'assets'), ['.css', '.js'])) {
+    assert.doesNotMatch(read(file), /type\s*=\s*["']?password/i, rel(file));
+  }
+});
+
+test('the Pages workflow publishes the filtered build, not the branch', () => {
+  const workflow = read(join(root, '.github', 'workflows', 'pages.yml'));
+  assert.match(workflow, /node scripts\/build-pages\.mjs/);
+  assert.match(workflow, /path: _site/);
+  const build = read(join(root, 'scripts', 'build-pages.mjs'));
+  assert.doesNotMatch(build, /join\(root, 'pages'\)/, 'the build must not copy pages/');
 });
 
 test('demo forms never post anywhere: local action only, handled by AuthKit', () => {

@@ -1,11 +1,12 @@
 {
   "name": "login-pages-collection",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Twelve accessible login, sign-up, password reset, OTP and 2FA page designs in plain HTML, modern CSS and vanilla JS. Each one is a self-contained folder with client-side validation. No frameworks, no CDN, no backend.",
   "private": true,
   "scripts": {
     "start": "node scripts/serve.mjs",
     "sync": "node scripts/sync.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
     "validate": "html-validate \"index.html\" \"pages/*/index.html\"",
     "test": "npm run validate && node --test \"test/*.test.mjs\""
   },
