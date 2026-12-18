@@ -47,7 +47,9 @@
         return false;
       }
     }
-    return /^[A-Za-z¡-￿]{2,}$/.test(labels[labels.length - 1]);
+    // A letters-only top-level domain, or an internationalised one in its
+    // ASCII (punycode) form such as "xn--p1ai" for ".рф".
+    return /^(?:[A-Za-z¡-￿]{2,}|xn--[A-Za-z0-9-]*[A-Za-z0-9])$/i.test(labels[labels.length - 1]);
   }
 
   var COMMON_PASSWORDS = [

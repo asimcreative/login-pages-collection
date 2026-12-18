@@ -12,6 +12,9 @@ test('isEmail accepts ordinary addresses', () => {
     'user+tag@sub.example.org',
     '  padded@example.com  ',
     'a1@example.pk',
+    'user@example.xn--p1ai',
+    'user@xn--e1afmkfd.xn--p1ai',
+    'user@example.рф',
   ]) {
     assert.equal(kit.isEmail(email), true, email);
   }
@@ -34,6 +37,8 @@ test('isEmail rejects malformed addresses', () => {
     'name@-example.com',
     'name@example.c',
     'name@example.123',
+    'name@example.xn--',
+    'name@example.ab1',
     null,
     42,
   ]) {

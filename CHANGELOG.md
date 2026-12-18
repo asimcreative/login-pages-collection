@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- `AuthKit.isEmail()` now accepts an internationalised top-level domain in its ASCII (punycode) form, such as `user@example.xn--p1ai`. Before, only letters were allowed in the last label, so the same address was accepted as `user@example.рф` but rejected in punycode. The copies in `pages/` are synced.
+
 ## 1.1.0 - 2026-12-17
 
 ### Security
