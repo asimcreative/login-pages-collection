@@ -561,12 +561,13 @@
 
   /**
    * Turns a "Resend code" button into a countdown. Uses aria-disabled
-   * (not disabled) so keyboard focus is never lost.
+   * (not disabled) so keyboard focus is never lost. The time left comes from
+   * the clock: phones pause timers while the visitor reads the SMS in another app.
    */
   function startCountdown(button, seconds, options) {
     var opts = options || {};
     if (!button.hasAttribute('data-idle-text')) button.setAttribute('data-idle-text', button.textContent.trim());
-    var left = seconds;
+    var endsAt = Date.now() + seconds * 1000;
     var timer = null;
     function finish() {
       window.clearInterval(timer);
@@ -575,9 +576,9 @@
       if (opts.onDone) opts.onDone();
     }
     function tick() {
+      var left = Math.round((endsAt - Date.now()) / 1000);
       if (left <= 0) { finish(); return; }
       button.textContent = formatMessage(opts.template || 'Resend in {time}', { time: formatCountdown(left) });
-      left--;
     }
     button.setAttribute('aria-disabled', 'true');
     tick();
