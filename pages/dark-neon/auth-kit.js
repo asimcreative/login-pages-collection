@@ -130,13 +130,15 @@
 
   /**
    * Spreads typed or pasted digits across one-character boxes, starting at
-   * `index`. Returns the new values and the box that should get focus next.
+   * `index`, or at the first box when there are enough digits for all of
+   * them (a whole code pasted into any box). Returns the new values and the
+   * box that should get focus next.
    */
   function fillDigits(values, index, input) {
     var next = values.slice();
     var digits = onlyDigits(input);
     var length = next.length;
-    var start = Math.max(0, Math.min(index, length - 1));
+    var start = digits.length >= length ? 0 : Math.max(0, Math.min(index, length - 1));
     if (!digits) return { values: next, focusIndex: start };
 
     var i = start;
