@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- Two-step verification: a whole code pasted while another box than the first had focus was cut off (`123456` pasted into box 3 gave `1234` in the last four boxes). A complete code now always fills every box.
 - The "Resend code" countdown stopped while the page was in the background, so a visitor who opened the SMS app came back to a timer that had hardly moved. It now follows the clock. The copies in `pages/` are synced.
 - `AuthKit.isEmail()` now accepts an internationalised top-level domain in its ASCII (punycode) form, such as `user@example.xn--p1ai`. Before, only letters were allowed in the last label, so the same address was accepted as `user@example.рф` but rejected in punycode. The copies in `pages/` are synced.
 

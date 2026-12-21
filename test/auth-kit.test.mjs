@@ -134,6 +134,14 @@ test('fillDigits spreads a pasted code and stops at the last box', () => {
   });
 });
 
+test('fillDigits fills every box when a whole code is pasted into a later box', () => {
+  assert.deepEqual(kit.fillDigits(['4', '8', '', '', '', ''], 2, 'Your code is 123456'), {
+    values: ['1', '2', '3', '4', '5', '6'],
+    focusIndex: 5,
+  });
+  assert.deepEqual(kit.fillDigits(['', '', '', ''], 3, '۱۲۳۴'), { values: ['1', '2', '3', '4'], focusIndex: 3 });
+});
+
 test('backspaceDigits clears the current box, then steps back', () => {
   assert.deepEqual(kit.backspaceDigits(['1', '2', '3', '', '', ''], 2), {
     values: ['1', '2', '', '', '', ''],
