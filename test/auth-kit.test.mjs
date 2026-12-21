@@ -168,3 +168,39 @@ test('maskEmail hides most of the local part', () => {
   assert.equal(kit.maskEmail('al@example.com'), 'a***@example.com');
   assert.equal(kit.maskEmail('not-an-email'), 'not-an-email');
 });
+
+test('startCountdown follows the clock, not the number of ticks', (t) => {
+  let now = 1_000_000;
+  let tick = null;
+  t.mock.method(Date, 'now', () => now);
+  globalThis.window = {
+    setInterval: (callback) => { tick = callback; return 1; },
+    clearInterval: () => { tick = null; },
+  };
+  t.after(() => { delete globalThis.window; });
+  const tickAfter = (ms) => { now += ms; tick(); };
+
+  const attributes = new Map();
+  const button = {
+    textContent: 'Resend code',
+    hasAttribute: (name) => attributes.has(name),
+    getAttribute: (name) => attributes.get(name) ?? null,
+    setAttribute: (name, value) => attributes.set(name, value),
+    removeAttribute: (name) => attributes.delete(name),
+  };
+  const countdown = kit.startCountdown(button, 45);
+  assert.equal(button.textContent, 'Resend in 0:45');
+  tickAfter(1000);
+  assert.equal(button.textContent, 'Resend in 0:44');
+  tickAfter(1004); // timers run a little late
+  assert.equal(button.textContent, 'Resend in 0:43');
+
+  // The visitor opens the SMS app and the page is frozen for 20 seconds.
+  tickAfter(20_000);
+  assert.equal(button.textContent, 'Resend in 0:23');
+
+  tickAfter(60_000);
+  assert.equal(countdown.isRunning(), false);
+  assert.equal(button.textContent, 'Resend code');
+  assert.equal(tick, null, 'the interval is cleared');
+});
