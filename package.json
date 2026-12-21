@@ -1,6 +1,6 @@
 {
   "name": "login-pages-collection",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Twelve accessible login, sign-up, password reset, OTP and 2FA page designs in plain HTML, modern CSS and vanilla JS. Each one is a self-contained folder with client-side validation. No frameworks, no CDN, no backend.",
   "private": true,
   "scripts": {
