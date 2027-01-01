@@ -167,6 +167,15 @@ test('pages offer a theme switch, except the dark-only design', () => {
   }
 });
 
+// The browser applies maxlength to a paste before any script runs, so
+// "123 456" would arrive as "123 45". The script does the trimming instead.
+test('the SMS code input does not cut a pasted code with a space in it', () => {
+  const dir = join(pagesDir, 'otp-verification');
+  const input = tags(read(join(dir, 'index.html')), 'input').find((tag) => attr(tag, 'id') === 'code');
+  assert.equal(attr(input, 'maxlength'), null);
+  assert.match(read(join(dir, 'script.js')), /AuthKit\.onlyDigits\(input\.value\)\.slice\(0, 6\)/);
+});
+
 test('the shared kit honours reduced motion', () => {
   assert.match(read(join(root, 'shared', 'auth-kit.css')), /prefers-reduced-motion: reduce/);
 });
