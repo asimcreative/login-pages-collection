@@ -8,6 +8,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - The local preview server (`npm start`, `scripts/serve.mjs`) served hidden files such as `/.git/config` and `/.git/HEAD`, also when the dot was hidden behind an encoded backslash (`/%5C.git%5Cconfig`). Any path with a segment that starts with a dot now gets 404. The server already listened on 127.0.0.1 only, so this was reachable from the same machine, not the network.
 
+### Fixed
+
+- SMS code verification: pasting a code written with a space or a dash (`123 456`) lost its last digit, because `maxlength="6"` cut the paste before the script removed the separator. The input no longer has `maxlength`; the script still keeps six digits.
+
 ## 1.1.1 - 2026-12-21
 
 ### Fixed
